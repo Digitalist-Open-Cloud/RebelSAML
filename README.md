@@ -1,9 +1,9 @@
 # RebelSAML
 
-[![PHPCS check](https://github.com/Digitalist-Open-Cloud/Matomo-Plugin-RebelSAML/actions/workflows/phpcs.yaml/badge.svg)](https://github.com/Digitalist-Open-Cloud/Matomo-Plugin-RebelSAML/actions/workflows/phpcs.yaml)
-[![Semgrep OSS scan](https://github.com/Digitalist-Open-Cloud/Matomo-Plugin-RebelSAML/actions/workflows/semgrep.yaml/badge.svg)](https://github.com/Digitalist-Open-Cloud/Matomo-Plugin-RebelSAML/actions/workflows/semgrep.yaml)
-[![Test plugin with Matomo](https://github.com/Digitalist-Open-Cloud/Matomo-Plugin-RebelSAML/actions/workflows/matomo.yaml/badge.svg)](https://github.com/Digitalist-Open-Cloud/Matomo-Plugin-RebelSAML/actions/workflows/matomo.yaml)
-[![PHPStan check](https://github.com/Digitalist-Open-Cloud/Matomo-Plugin-RebelSAML/actions/workflows/phpstan.yaml/badge.svg)](https://github.com/Digitalist-Open-Cloud/Matomo-Plugin-RebelSAML/actions/workflows/phpstan.yaml)
+[![PHPCS check](https://github.com/Digitalist-Open-Cloud/RebelSAML/actions/workflows/phpcs.yaml/badge.svg)](https://github.com/Digitalist-Open-Cloud/RebelSAML/actions/workflows/phpcs.yaml)
+[![Semgrep OSS scan](https://github.com/Digitalist-Open-Cloud/RebelSAML/actions/workflows/semgrep.yaml/badge.svg)](https://github.com/Digitalist-Open-Cloud/RebelSAML/actions/workflows/semgrep.yaml)
+[![Test plugin with Matomo](https://github.com/Digitalist-Open-Cloud/RebelSAML/actions/workflows/matomo.yaml/badge.svg)](https://github.com/Digitalist-Open-Cloud/RebelSAML/actions/workflows/matomo.yaml)
+[![PHPStan check](https://github.com/Digitalist-Open-Cloud/RebelSAML/actions/workflows/phpstan.yaml/badge.svg)](https://github.com/Digitalist-Open-Cloud/RebelSAML/actions/workflows/phpstan.yaml)
 
 Sign in to Matomo with SAML single sign-on. Works with any SAML 2.0 identity provider.
 
@@ -25,7 +25,7 @@ It needs Matomo 6 and PHP 8.4 or newer. It cannot be active next to another logi
 At the identity provider, register Matomo as a service provider:
 
 | Field | Value |
-|---|---|
+| --- | --- |
 | Entity ID (audience) | The address of Matomo, for example `https://matomo.example.com/` |
 | ACS URL (reply URL) | `https://matomo.example.com/index.php?module=RebelSAML&action=acs` |
 | Metadata | `https://matomo.example.com/index.php?module=RebelSAML&action=metadata` |
@@ -166,6 +166,9 @@ reach what your group mappings give. Keep it as safe as a super user's password.
 `tests/keycloak/realm.json`. By default it is reached as `http://keycloak:8080`, and the tests skip
 when it is not there. Set `REBELSAML_KEYCLOAK_URL` to use another address; the tests then fail when
 Keycloak is not reached. `tests/ci/keycloak.sh` starts one for a Matomo at `http://localhost`.
+
+The realm only takes what Matomo signs with `tests/keycloak/matomo.key`. That key is for the tests
+only: never use it anywhere else.
 
 ## Security
 

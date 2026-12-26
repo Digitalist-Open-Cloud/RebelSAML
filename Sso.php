@@ -177,6 +177,8 @@ class Sso
             'security' => [
                 'requestedAuthnContext' => false,
                 'authnRequestsSigned' => $own !== null,
+                'logoutRequestSigned' => $own !== null,
+                'logoutResponseSigned' => $own !== null,
                 // Without the binding Matomo does not know which request a browser made, so it cannot tell
                 // an answer to a request from one nobody asked for.
                 'rejectUnsolicitedResponsesWithInResponseTo' => (bool) $this->settings->bindToBrowser->getValue(),

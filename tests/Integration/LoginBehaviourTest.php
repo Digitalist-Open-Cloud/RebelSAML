@@ -16,6 +16,7 @@ use Piwik\Plugins\RebelSAML\Idp;
 use Piwik\Plugins\RebelSAML\RebelSAML;
 use Piwik\Plugins\RebelSAML\SystemSettings;
 use Piwik\Plugins\RebelSAML\tests\TestIdp;
+use Piwik\Plugins\RebelSAML\SpCertificate;
 use Piwik\Plugins\UsersManager\API as UsersManagerAPI;
 use Piwik\Plugins\UsersManager\Model;
 use Piwik\Tests\Framework\Fixture;
@@ -208,6 +209,19 @@ class LoginBehaviourTest extends SamlTestCase
 
         $this->assertSame(1, $ended);
         $this->assertStringStartsWith(TestIdp::SLO_URL . '?SAMLResponse=', $url);
+        $this->assertStringNotContainsString('Signature=', $url);
+    }
+
+    public function testWhatMatomoSendsAboutLoggingOutIsSignedOnceItHasACertificate()
+    {
+        (new Idp($this->settings))->apply(Idp::fromXml(self::$idp->metadata()));
+        SpCertificate::generate();
+
+        $this->assertStringContainsString('Signature=', $this->sso->logoutUrl(self::SESSION));
+
+        $_GET = self::$idp->logoutRequest($this->sso->url('sls'));
+        $this->assertStringContainsString('Signature=', $this->sso->logoutRequested(function () {
+        }));
     }
 
     /**

@@ -9,11 +9,12 @@ namespace Piwik\Plugins\RebelSAML\tests\Fixtures;
 
 use Piwik\Plugins\RebelSAML\Idp;
 use Piwik\Plugins\RebelSAML\Permissions;
+use Piwik\Plugins\RebelSAML\SpCertificate;
 use Piwik\Plugins\RebelSAML\SystemSettings;
 use Piwik\Tests\Framework\Fixture;
 
 /**
- * Three websites, one mapped group, and the Keycloak of the development environment as identity provider.
+ * Three websites, one mapped group, a certificate for Matomo, and a Keycloak as identity provider.
  * Without a Keycloak the identity provider is left out, and the tests skip.
  */
 class KeycloakIdp extends Fixture
@@ -30,6 +31,9 @@ class KeycloakIdp extends Fixture
         $settings->bindToBrowser->setValue(false);
         $settings->save();
         (new Permissions($settings, [['group' => 'Marketing', 'sites' => [1, 3], 'role' => 'view']]))->save();
+        // The realm of the tests only takes what is signed with this key.
+        $keys = dirname(__DIR__) . '/keycloak/matomo';
+        SpCertificate::set(file_get_contents($keys . '.crt'), file_get_contents($keys . '.key'));
         // Where Keycloak is reached, when not as in the development environment.
         $metadata = (getenv('REBELSAML_KEYCLOAK_URL') ?: 'http://keycloak:8080') . '/realms/rebelsaml/protocol/saml/descriptor';
         try {
