@@ -1,0 +1,17 @@
+parameters:
+    level: 5
+    phpVersion: 80400
+    paths:
+        - .
+    excludePaths:
+        - tests/*
+        - vendor/*
+        - github-action-tests (?)
+    bootstrapFiles:
+        - ../../bootstrap-phpstan.php
+        - vendor/autoload.php
+    universalObjectCratesClasses:
+        - Piwik\Config
+        - Piwik\View
+        - Piwik\ViewDataTable\Config
+        - Piwik\Session\SessionNamespace

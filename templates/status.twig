@@ -1,0 +1,73 @@
+{% extends 'admin.twig' %}
+
+{% set title %}{{ 'RebelSAML_Status'|translate }}{% endset %}
+
+{% block content %}
+<div class="card rebelSaml" id="rebelSamlStatus">
+    <div class="card-content">
+        <h2 class="card-title">{{ 'RebelSAML_Status'|translate }}</h2>
+        <p>{{ 'RebelSAML_StatusIntro'|translate }}</p>
+        <ul class="rebelSamlChecks">
+            {% if configured %}
+            <li class="rebelSamlOk">{{ 'RebelSAML_StatusConfigured'|translate }} <span class="rebelSamlMuted">{{ entityId }}</span></li>
+            {% if metadataUrl %}<li class="rebelSamlOk">{{ 'RebelSAML_StatusMetadataRefreshed'|translate(metadataUrl) }}</li>{% endif %}
+            {% for certificate in certificates %}
+            <li class="{{ certificate.days < 30 ? 'rebelSamlWarn' : 'rebelSamlOk' }}">{{ (certificate.days < 0 ? 'RebelSAML_StatusCertificateExpired' : 'RebelSAML_StatusCertificate')|translate(certificate.date) }}</li>
+            {% endfor %}
+            <li class="rebelSamlOk">{{ (ownCertificate ? 'RebelSAML_StatusOwnCertificate' : 'RebelSAML_StatusNoOwnCertificate')|translate(ownCertificate) }}</li>
+            <li class="rebelSamlOk">{{ 'RebelSAML_StatusLinked'|translate(linked) }}</li>
+            <li class="rebelSamlOk">{{ 'RebelSAML_StatusMappings'|translate(mappings) }}</li>
+            {% else %}
+            <li class="rebelSamlWarn">{{ 'RebelSAML_StatusNotConfigured'|translate }}
+                <a href="{{ linkTo({'module': 'RebelSAML', 'action': 'identityProvider'}) }}">{{ 'RebelSAML_StatusSetUp'|translate }}</a></li>
+            {% endif %}
+        </ul>
+    </div>
+</div>
+
+<div class="card rebelSaml">
+    <div class="card-content">
+        <h2 class="card-title">{{ 'RebelSAML_SecurityCheck'|translate }}</h2>
+        <ul class="rebelSamlChecks" id="rebelSamlWarnings">
+            {% for warning in warnings %}
+            <li class="rebelSamlWarn">{{ ('RebelSAML_' ~ warning)|translate }}</li>
+            {% else %}
+            <li class="rebelSamlOk">{{ 'RebelSAML_SecurityOk'|translate }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+{% if configured %}
+<div class="card rebelSaml">
+    <div class="card-content">
+        <h2 class="card-title">{{ 'RebelSAML_TestTitle'|translate }}</h2>
+        <p>{{ 'RebelSAML_TestIntro'|translate }}</p>
+        <form method="post" action="{{ linkTo({'module': 'RebelSAML', 'action': 'testLogin'}) }}">
+            <input type="hidden" name="nonce" value="{{ nonce }}" />
+            <button class="btn" type="submit">{{ 'RebelSAML_TestStart'|translate }}</button>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+<div class="card rebelSaml" id="rebelSamlRefusals">
+    <div class="card-content">
+        <h2 class="card-title">{{ 'RebelSAML_RefusedSignIns'|translate }}</h2>
+        {% if refusals %}
+        <table class="rebelSamlTable">
+            <thead>
+                <tr><th>{{ 'RebelSAML_When'|translate }}</th><th>{{ 'RebelSAML_Who'|translate }}</th><th>{{ 'RebelSAML_Reason'|translate }}</th></tr>
+            </thead>
+            <tbody>
+                {% for refusal in refusals %}
+                <tr><td>{{ refusal.ts }} UTC</td><td>{{ refusal.who ?: 'RebelSAML_Unknown'|translate }}</td><td>{{ refusal.reason }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="rebelSamlEmpty">{{ 'RebelSAML_NoRefusals'|translate }}</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

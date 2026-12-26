@@ -1,0 +1,15 @@
+{
+    "name": "digitalist-open-cloud/rebelsaml",
+    "description": "SAML single sign-on for Matomo",
+    "type": "matomo-plugin",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.4",
+        "onelogin/php-saml": "^4.6"
+    },
+    "config": {
+        "platform": {
+            "php": "8.4.0"
+        }
+    }
+}

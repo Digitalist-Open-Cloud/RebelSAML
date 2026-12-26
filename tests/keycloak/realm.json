@@ -1,0 +1,81 @@
+{
+  "realm": "rebelsaml",
+  "enabled": true,
+  "sslRequired": "none",
+  "groups": [
+    {
+      "name": "Marketing"
+    },
+    {
+      "name": "Sales"
+    }
+  ],
+  "users": [
+    {
+      "username": "anna",
+      "enabled": true,
+      "email": "anna@example.org",
+      "emailVerified": true,
+      "firstName": "Anna",
+      "lastName": "Example",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "rebelsaml-test",
+          "temporary": false
+        }
+      ],
+      "groups": [
+        "/Marketing",
+        "/Sales"
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "http://nginx/tests/PHPUnit/proxy/",
+      "name": "Matomo of the UI tests",
+      "protocol": "saml",
+      "enabled": true,
+      "redirectUris": [
+        "http://nginx/tests/PHPUnit/proxy/*"
+      ],
+      "frontchannelLogout": true,
+      "fullScopeAllowed": true,
+      "attributes": {
+        "saml.assertion.signature": "true",
+        "saml.server.signature": "true",
+        "saml.client.signature": "false",
+        "saml.force.post.binding": "true",
+        "saml.authnstatement": "true",
+        "saml_name_id_format": "username",
+        "saml_force_name_id_format": "true",
+        "saml_assertion_consumer_url_post": "http://nginx/tests/PHPUnit/proxy/index.php?module=RebelSAML&action=acs",
+        "saml_single_logout_service_url_redirect": "http://nginx/tests/PHPUnit/proxy/index.php?module=RebelSAML&action=sls"
+      },
+      "protocolMappers": [
+        {
+          "name": "groups",
+          "protocol": "saml",
+          "protocolMapper": "saml-group-membership-mapper",
+          "config": {
+            "attribute.name": "groups",
+            "attribute.nameformat": "Basic",
+            "single": "true",
+            "full.path": "false"
+          }
+        },
+        {
+          "name": "email",
+          "protocol": "saml",
+          "protocolMapper": "saml-user-property-mapper",
+          "config": {
+            "user.attribute": "email",
+            "attribute.name": "email",
+            "attribute.nameformat": "Basic"
+          }
+        }
+      ]
+    }
+  ]
+}

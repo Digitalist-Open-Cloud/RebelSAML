@@ -1,0 +1,47 @@
+publiccodeYmlVersion: "0"
+
+name: "RebelSAML"
+url: "https://github.com/Digitalist-Open-Cloud/Matomo-Plugin-RebelSAML"
+platforms:
+  - web
+categories:
+  - identity-management
+developmentStatus: beta
+softwareType: addon
+organisation:
+  uri: "https://digitalist.cloud"
+  name: Digitalist Open Cloud
+description:
+  en:
+    shortDescription: "Matomo plugin for SAML single sign-on, with group mappings, a sign-in test and SCIM provisioning."
+    longDescription: |
+      RebelSAML is a plugin for Matomo, the open source web analytics platform. People sign in to
+      Matomo at the SAML 2.0 identity provider of their organisation. Accounts are made at the
+      first sign-in and linked to the person at the identity provider. Groups of the identity
+      provider give access to websites, as view, write, admin or super user, and a preview shows
+      who gains and who loses access before a mapping is saved. A status page shows how single
+      sign-on is set up, when certificates run out and which sign-ins were refused and why, and a
+      test shows what the identity provider sends without signing anyone in. With SCIM the
+      identity provider makes accounts, keeps group membership up to date and deactivates the
+      account of someone who leaves.
+    features:
+      - "Sign in with any SAML 2.0 identity provider"
+      - "Accounts made at first sign-in and linked to existing accounts by email address or username"
+      - "Group mappings to websites and roles, up to super user, with a preview of who gains and who loses access"
+      - "Status page, security check and a list of refused sign-ins with the reason"
+      - "Sign-in test that shows attributes, groups and the resulting access"
+      - "Set-up from the metadata address of the identity provider, read again every day"
+      - "Rule for who may sign in with a password, and single logout"
+      - "SCIM 2.0 for accounts and groups, with deactivation of leavers"
+legal:
+  license: GPL-3.0-or-later
+maintenance:
+  type: internal
+  contacts:
+    - name: Digitalist Open Cloud
+      email: cloud@digitalist.com
+localisation:
+  localisationReady: true
+  availableLanguages:
+    - en
+    - sv

@@ -1,0 +1,30 @@
+{% extends 'admin.twig' %}
+
+{% set title %}{{ 'RebelSAML_GroupMappings'|translate }}{% endset %}
+
+{% block content %}
+<div class="card rebelSaml" id="rebelSamlMappings" data-sites="{{ sites|json_encode }}" data-texts="{{ texts|json_encode }}">
+    <div class="card-content">
+        <h2 class="card-title">{{ 'RebelSAML_GroupMappings'|translate }}</h2>
+        <p>{{ 'RebelSAML_GroupMappingsIntro'|translate }}</p>
+        <table class="rebelSamlTable">
+            <thead>
+                <tr>
+                    <th>{{ 'RebelSAML_Group'|translate }}</th>
+                    <th>{{ 'RebelSAML_Websites'|translate }}</th>
+                    <th>{{ 'RebelSAML_Role'|translate }}</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody data-role="rows"></tbody>
+        </table>
+        <p class="rebelSamlEmpty" data-role="empty" hidden>{{ 'RebelSAML_NoMappings'|translate }}</p>
+        <p class="rebelSamlActions">
+            <button type="button" class="btn btn-outline" data-role="add">{{ 'RebelSAML_AddMapping'|translate }}</button>
+            <button type="button" class="btn" data-role="review">{{ 'RebelSAML_ReviewChanges'|translate }}</button>
+        </p>
+        <div class="rebelSamlError" data-role="error" role="alert" hidden></div>
+        <div class="rebelSamlReview" data-role="preview" aria-live="polite" hidden></div>
+    </div>
+</div>
+{% endblock %}

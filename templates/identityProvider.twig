@@ -1,0 +1,92 @@
+{% extends 'admin.twig' %}
+
+{% set title %}{{ 'RebelSAML_IdentityProvider'|translate }}{% endset %}
+
+{% block content %}
+<div id="rebelSamlIdp" data-sites="[]" data-texts="{{ texts|json_encode }}" data-has-certificate="{{ ownCertificate ? 1 : 0 }}">
+<div class="rebelSaml"><div class="rebelSamlError rebelSamlErrorTop" data-role="error" role="alert" hidden></div></div>
+<div class="card rebelSaml">
+    <div class="card-content">
+        <h2 class="card-title">{{ 'RebelSAML_SpTitle'|translate }}</h2>
+        <p>{{ 'RebelSAML_SpIntro'|translate }}</p>
+        {% for label, value in {'SpEntityId': entityId, 'SpAcsUrl': acsUrl, 'SpMetadataUrl': metadataUrl} %}
+        <div class="rebelSamlCopy">
+            <label for="rebelSaml{{ label }}">{{ ('RebelSAML_' ~ label)|translate }}</label>
+            <input type="text" class="browser-default" id="rebelSaml{{ label }}" value="{{ value }}" readonly />
+            <button type="button" class="btn btn-outline" data-copy="rebelSaml{{ label }}">{{ 'RebelSAML_Copy'|translate }}</button>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="card rebelSaml">
+    <div class="card-content">
+        <h2 class="card-title">{{ 'RebelSAML_IdpTitle'|translate }}</h2>
+        <p>{{ 'RebelSAML_IdpIntro'|translate }}</p>
+        {% if idpEntityId %}<p class="rebelSamlOk" data-role="current">{{ 'RebelSAML_IdpCurrent'|translate(idpEntityId, idpSsoUrl) }}</p>{% endif %}
+
+        <h3><label for="rebelSamlIdpUrl">{{ 'RebelSAML_IdpFromUrl'|translate }}</label></h3>
+        <p class="rebelSamlMuted">{{ 'RebelSAML_IdpFromUrlHelp'|translate }}</p>
+        <p class="rebelSamlCopy">
+            <input type="url" class="browser-default" id="rebelSamlIdpUrl" data-role="url" value="{{ idpMetadataUrl }}" placeholder="https://" />
+            <button type="button" class="btn" data-role="saveUrl">{{ 'General_Save'|translate }}</button>
+        </p>
+
+        <h3><label for="rebelSamlIdpXml">{{ 'RebelSAML_IdpFromXml'|translate }}</label></h3>
+        <p class="rebelSamlMuted">{{ 'RebelSAML_IdpFromXmlHelp'|translate }}</p>
+        <textarea class="browser-default rebelSamlText" id="rebelSamlIdpXml" data-role="xml" rows="5" spellcheck="false"></textarea>
+        <p><button type="button" class="btn" data-role="saveXml">{{ 'General_Save'|translate }}</button></p>
+
+        <h3>{{ 'RebelSAML_IdpByHand'|translate }}</h3>
+        <p class="rebelSamlMuted">{{ 'RebelSAML_IdpByHandHelp'|translate }}
+            <a href="{{ linkTo({'module': 'CoreAdminHome', 'action': 'generalSettings'}) }}#RebelSAML">{{ 'RebelSAML_OpenSettings'|translate }}</a></p>
+    </div>
+</div>
+
+<div class="card rebelSaml">
+    <div class="card-content">
+        <h2 class="card-title">{{ 'RebelSAML_CertificateTitle'|translate }}</h2>
+        <p>{{ 'RebelSAML_CertificateIntro'|translate }}</p>
+        {% if ownCertificate %}
+        <p class="rebelSamlOk" data-role="certificate">{{ 'RebelSAML_CertificateValid'|translate(ownCertificate) }}
+            <a href="{{ linkTo({'module': 'RebelSAML', 'action': 'spCertificate'}) }}">{{ 'RebelSAML_CertificateDownload'|translate }}</a></p>
+        {% else %}
+        <p class="rebelSamlMuted" data-role="certificate">{{ 'RebelSAML_NoSpCertificate'|translate }}</p>
+        {% endif %}
+        <p><button type="button" class="btn" data-role="generate">{{ 'RebelSAML_CertificateGenerate'|translate }}</button></p>
+        <details>
+            <summary>{{ 'RebelSAML_CertificateOwn'|translate }}</summary>
+            <p><label for="rebelSamlOwnCertificate">{{ 'RebelSAML_CertificatePem'|translate }}</label>
+                <textarea class="browser-default rebelSamlText" id="rebelSamlOwnCertificate" data-role="ownCertificate" rows="4" spellcheck="false"></textarea></p>
+            <p><label for="rebelSamlOwnKey">{{ 'RebelSAML_CertificateKey'|translate }}</label>
+                <textarea class="browser-default rebelSamlText" id="rebelSamlOwnKey" data-role="ownKey" rows="4" spellcheck="false" autocomplete="off"></textarea></p>
+            <p><button type="button" class="btn" data-role="saveOwn">{{ 'General_Save'|translate }}</button></p>
+        </details>
+    </div>
+</div>
+
+<div class="card rebelSaml">
+    <div class="card-content">
+        <h2 class="card-title">{{ 'RebelSAML_ScimTitle'|translate }}</h2>
+        <p>{{ 'RebelSAML_ScimIntro'|translate }}</p>
+        <div class="rebelSamlCopy">
+            <label for="rebelSamlScimUrl">{{ 'RebelSAML_ScimUrl'|translate }}</label>
+            <input type="text" class="browser-default" id="rebelSamlScimUrl" value="{{ scimUrl }}" readonly />
+            <button type="button" class="btn btn-outline" data-copy="rebelSamlScimUrl">{{ 'RebelSAML_Copy'|translate }}</button>
+        </div>
+        <p class="rebelSamlMuted">{{ 'RebelSAML_ScimUrlHelp'|translate }}</p>
+        <p class="{{ hasScimToken ? 'rebelSamlOk' : 'rebelSamlMuted' }}" data-role="scimState" data-has-token="{{ hasScimToken ? 1 : 0 }}">{{ (hasScimToken ? 'RebelSAML_ScimOn' : 'RebelSAML_ScimOff')|translate }}</p>
+        {% if hasScimToken %}<p class="rebelSamlMuted">{{ 'RebelSAML_WarningScimToken'|translate }}</p>{% endif %}
+        <div class="rebelSamlCopy" data-role="scimNew" hidden>
+            <label for="rebelSamlScimToken">{{ 'RebelSAML_ScimToken'|translate }}</label>
+            <input type="text" class="browser-default" id="rebelSamlScimToken" data-role="scimToken" readonly />
+            <button type="button" class="btn btn-outline" data-copy="rebelSamlScimToken">{{ 'RebelSAML_Copy'|translate }}</button>
+        </div>
+        <p class="rebelSamlActions">
+            <button type="button" class="btn" data-role="scimGenerate">{{ 'RebelSAML_ScimGenerate'|translate }}</button>
+            {% if hasScimToken %}<button type="button" class="btn btn-outline" data-role="scimRevoke">{{ 'RebelSAML_ScimRevoke'|translate }}</button>{% endif %}
+        </p>
+    </div>
+</div>
+</div>
+{% endblock %}

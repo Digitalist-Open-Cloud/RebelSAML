@@ -1,0 +1,4 @@
+<form method="post" action="{{ linkTo({'module': 'RebelSAML', 'action': 'login'}) }}" class="rebelSamlLogin">
+    <input type="hidden" name="nonce" value="{{ nonce }}" />
+    <button class="btn" type="submit">{{ 'RebelSAML_SignInWithSso'|translate }}</button>
+</form>

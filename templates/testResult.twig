@@ -1,0 +1,48 @@
+{% extends 'admin.twig' %}
+
+{% set title %}{{ 'RebelSAML_TestResult'|translate }}{% endset %}
+
+{% block content %}
+<div class="card rebelSaml" id="rebelSamlTestResult">
+    <div class="card-content">
+        <h2 class="card-title">{{ 'RebelSAML_TestResult'|translate }}</h2>
+        {% if not result %}
+        <p class="rebelSamlEmpty">{{ 'RebelSAML_TestNoResult'|translate }}</p>
+        {% elseif result.error is defined %}
+        <ul class="rebelSamlChecks"><li class="rebelSamlWarn">{{ 'RebelSAML_TestRefused'|translate }} {{ result.error }}</li></ul>
+        {% else %}
+        <ul class="rebelSamlChecks">
+            <li class="rebelSamlOk">{{ 'RebelSAML_TestAccepted'|translate }} {{ ('RebelSAML_TestAccount_' ~ result.account.how)|translate(result.account.login) }}</li>
+        </ul>
+        <table class="rebelSamlTable">
+            <tbody>
+                <tr><th scope="row">{{ 'RebelSAML_TestNameId'|translate }}</th><td>{{ result.nameId }}</td></tr>
+                <tr><th scope="row">{{ 'RebelSAML_TestEmail'|translate }}</th><td>{{ result.email ?: 'RebelSAML_TestNone'|translate }}</td></tr>
+                <tr><th scope="row">{{ 'RebelSAML_TestLogin'|translate }}</th><td>{{ result.login ?: 'RebelSAML_TestNone'|translate }}</td></tr>
+                <tr><th scope="row">{{ 'RebelSAML_TestGroups'|translate }}</th><td>{{ result.groups ? result.groups|join(', ') : 'RebelSAML_TestNone'|translate }}</td></tr>
+                <tr>
+                    <th scope="row">{{ 'RebelSAML_TestAccess'|translate }}</th>
+                    <td data-role="access">
+                        {% if result.access.superuser %}<div>{{ 'RebelSAML_Role_superuser'|translate }}</div>{% endif %}
+                        {% for idSite, access in result.access.sites %}
+                        <div>{{ ('RebelSAML_Role_' ~ access.role)|translate }}: {{ sites[idSite] ?? ('#' ~ idSite) }}
+                            <span class="rebelSamlMuted">({{ access.origin == '' ? 'RebelSAML_OriginDefault'|translate : 'RebelSAML_OriginGroup'|translate(access.origin) }})</span></div>
+                        {% endfor %}
+                        {% if not result.access.superuser and not result.access.sites %}{{ 'RebelSAML_NoAccess'|translate }}{% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">{{ 'RebelSAML_TestAttributes'|translate }}</th>
+                    <td>{% for name, values in result.attributes %}<div>{{ name }}: {{ values|join(', ') }}</div>{% else %}{{ 'RebelSAML_TestNone'|translate }}{% endfor %}</td>
+                </tr>
+            </tbody>
+        </table>
+        {% endif %}
+        <form method="post" action="{{ linkTo({'module': 'RebelSAML', 'action': 'testLogin'}) }}" class="rebelSamlActions">
+            <input type="hidden" name="nonce" value="{{ nonce }}" />
+            <button class="btn btn-outline" type="submit">{{ 'RebelSAML_TestAgain'|translate }}</button>
+            <a href="{{ linkTo({'module': 'RebelSAML', 'action': 'status'}) }}">{{ 'RebelSAML_Status'|translate }}</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,213 @@
+.rebelSaml {
+  .rebelSamlTable {
+    margin: 16px 0;
+
+    th {
+      font-weight: normal;
+    }
+
+    th,
+    td {
+      padding: 6px 12px 6px 0;
+      vertical-align: top;
+    }
+
+    input[type=text],
+    select {
+      width: 100%;
+      height: 36px;
+      padding: 4px 8px;
+      border: 1px solid @theme-color-border;
+      border-radius: 4px;
+      background: @theme-color-background-base;
+      color: @theme-color-text;
+    }
+  }
+
+  .rebelSamlSites {
+    position: relative;
+
+    summary {
+      box-sizing: border-box;
+      height: 36px;
+      padding: 7px 10px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      border: 1px solid @theme-color-border;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  }
+
+  .rebelSamlSitesList {
+    max-height: 240px;
+    margin-top: 4px;
+    padding: 8px 10px;
+    overflow-y: auto;
+    border: 1px solid @theme-color-border;
+    border-radius: 4px;
+  }
+
+  .rebelSamlCheck {
+    display: block;
+    padding: 3px 0;
+    color: @theme-color-text;
+    font-size: 14px;
+
+    input {
+      position: static;
+      margin-right: 8px;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    span {
+      padding: 0;
+
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+  }
+
+  .rebelSamlSearch {
+    width: 280px;
+    height: 36px;
+    margin-left: 8px;
+    padding: 4px 8px;
+    border: 1px solid @theme-color-border;
+    border-radius: 4px;
+  }
+
+  .rebelSamlRemove {
+    font-size: 20px;
+  }
+
+  .rebelSamlMuted,
+  .rebelSamlEmpty {
+    color: @theme-color-text-light;
+  }
+
+  .rebelSamlActions .btn {
+    margin-right: 8px;
+  }
+
+  .rebelSamlReview {
+    margin-top: 16px;
+    padding: 16px 20px;
+    border: 2px solid @theme-color-link;
+    border-radius: 2px;
+
+    ul {
+      margin: 0 0 12px;
+    }
+
+    li {
+      padding: 2px 0;
+    }
+  }
+
+  .rebelSamlReviewTitle {
+    font-weight: bold;
+  }
+
+  .rebelSamlError {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border: 2px solid @color-red-matomo;
+    border-radius: 2px;
+  }
+
+  .rebelSamlChecks li {
+    padding: 4px 0 4px 26px;
+    position: relative;
+
+    &::before {
+      position: absolute;
+      top: 9px;
+      left: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      content: '';
+    }
+
+    &.rebelSamlOk::before {
+      background: @theme-color-brand;
+    }
+
+    &.rebelSamlWarn::before {
+      background: @color-red-matomo;
+    }
+
+    &.rebelSamlWarn {
+      font-weight: bold;
+    }
+  }
+
+  .rebelSamlErrorTop {
+    position: sticky;
+    top: 8px;
+    z-index: 2;
+    margin-bottom: 16px;
+    background: @theme-color-background-base;
+  }
+
+  .rebelSamlCopy {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    max-width: 900px;
+    margin: 8px 0;
+
+    label {
+      flex: 0 0 280px;
+      color: @theme-color-text;
+      font-size: 14px;
+    }
+
+    input {
+      flex: 1;
+      height: 36px;
+      padding: 4px 8px;
+      border: 1px solid @theme-color-border;
+      border-radius: 4px;
+    }
+  }
+
+  .rebelSamlText {
+    width: 100%;
+    max-width: 900px;
+    padding: 8px;
+    border: 1px solid @theme-color-border;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 12px;
+  }
+
+  h3 {
+    margin-top: 24px;
+    font-size: 16px;
+
+    label {
+      color: inherit;
+      font-size: inherit;
+    }
+  }
+
+  summary {
+    cursor: pointer;
+  }
+
+  .rebelSamlBadge {
+    display: inline-block;
+    margin-top: 2px;
+    padding: 0 8px;
+    border: 1px solid @color-red-matomo;
+    border-radius: 10px;
+    color: @color-red-matomo;
+    font-size: 12px;
+  }
+}
