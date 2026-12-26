@@ -45,7 +45,8 @@
       "attributes": {
         "saml.assertion.signature": "true",
         "saml.server.signature": "true",
-        "saml.client.signature": "false",
+        "saml.client.signature": "true",
+        "saml.signing.certificate": "MIIEBDCCAmygAwIBAgIUAoTHdDJg0e2ZLQb0qEILaCyDIigwDQYJKoZIhvcNAQELBQAwITEfMB0GA1UEAwwWTWF0b21vIG9mIHRoZSBVSSB0ZXN0czAgFw0yNjEyMjYxNDU2NDNaGA8yMTI2MTIwMjE0NTY0M1owITEfMB0GA1UEAwwWTWF0b21vIG9mIHRoZSBVSSB0ZXN0czCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCCAYoCggGBAMyRTCIqrsDSygqSOqk1mupRlTog1993UZCg6aA0o0Hmi5KDBea3PJpdRW4lCqCxasBdu+fSAoe2H4XEBLFRT3fzygKDN3iT0idq4r5FtTghIHXqH7YFw8LrvijjZkQhl0dCvVr2/PydqoOsEkQavOvJ4qVsyYdyF34mBtBH0p1o8WZYUQdbEzPZYeN5i/XKhY3Tm0kPYhjhUdsmW2JI9W7cZhgHTX110j2JtqVwgNmlBZPt4Bc/eGVnu1n7eCNzVleBcQSsp8PQtAkLYD+497mMB+dYaX5qNDje7OvWaNA+fWQHl3rXyXkChEhyuohh9c7gvYCkpYSl40tbPeHdab4ZsXHTfy8a6CCzxnUkID1qdudPbbFbfk9bL0rozTpTqsNUAKSfQmpydkO9RYPUytOVL1OZlVH9+rFdxys3Nx+h2+RNLaTDLAj6owmmPHb8Crjbl6DokprbHRHWHxi4g4ruqN2+2BD0/IqxUT7X52JM8jaDhu1oCb0G1jYdApZcDQIDAQABozIwMDAdBgNVHQ4EFgQUpKjbBIUabJ8E4F7i/zVyjkEhWMIwDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAYEAQACPHnsIT9HYISPBbCI0HjhBIeuLhvhEGlQnT4mVtnxy/Jb0SQEylzZYwnNJKXl6OPaLB9PdXShE/f1OjyqfRxhenrydFXhZGW8mLjEgwjImNYtPhqgtG2QzTJ8wNdFDVHYznOa2REzVDaKNIavyR3udarKxW6Fb+Cje6VhSZZ2eOcGLr3AK4p9aL21xJCXebrmM+TMzcYZUilyVwGr6HdYofYud3KPpr70QsO7CphE3d5D1nejkIoEi+2hfSU0THJCQS8rgj3v+lvC9XSU6gQ0CZ8t/+HNEq8ds8WqFIJOfHCzfJsqRFL9erq80NIH2WqGGqTMXplPdrDoqdmpOBW9tEDkm/yAY+0MDRLxsAv0TqKKOhzWsMLwTVfK5Zbd6CYNofKMhf9iMtbhYzwpg1wH0zGboutt8fLhLkIpL+jHdxDXqRE60MZre3nAdVQFSp+LGqQb3eYEwshrXip1ytLZFkGTzZE+7YO4spneskVCWzud01cwmHtLvMGTkdUel",
         "saml.force.post.binding": "true",
         "saml.authnstatement": "true",
         "saml_name_id_format": "username",

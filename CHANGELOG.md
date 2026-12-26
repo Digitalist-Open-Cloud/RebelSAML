@@ -21,3 +21,4 @@
 - Deactivated accounts cannot sign in, lose their sessions and tokens, and can be reactivated on the accounts page.
 - The anonymous user is never signed in or given access through the identity provider.
 - An existing super user account is linked only when its email address matches the one the identity provider sends.
+- With a certificate of its own Matomo also signs what it sends about logging out.
