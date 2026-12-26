@@ -160,15 +160,21 @@ What it does:
 Whoever has the token can make accounts, change email addresses and put accounts in groups, and so
 reach what your group mappings give. Keep it as safe as a super user's password.
 
-## Tests against Keycloak
+## Tests against identity providers
 
-`tests/UI/RebelSAMLKeycloak_spec.js` signs in at a Keycloak with the realm of
-`tests/keycloak/realm.json`. By default it is reached as `http://keycloak:8080`, and the tests skip
-when it is not there. Set `REBELSAML_KEYCLOAK_URL` to use another address; the tests then fail when
-Keycloak is not reached. `tests/ci/keycloak.sh` starts one for a Matomo at `http://localhost`.
+Two UI tests sign in at a real identity provider:
 
-The realm only takes what Matomo signs with `tests/keycloak/matomo.key`. That key is for the tests
-only: never use it anywhere else.
+- `tests/UI/RebelSAMLKeycloak_spec.js` at a Keycloak with the realm of `tests/keycloak/realm.json`,
+  by default reached as `http://keycloak:8080`.
+- `tests/UI/RebelSAMLSimpleSaml_spec.js` at a SimpleSAMLphp set up with the files in
+  `tests/simplesamlphp`, by default reached as `http://simplesamlphp`.
+
+The tests skip when their identity provider is not there. Set `REBELSAML_KEYCLOAK_URL` or
+`REBELSAML_SIMPLESAML_URL` to use another address; the tests then fail when it is not reached.
+`tests/ci/identity-providers.sh` starts both for a Matomo at `http://localhost`.
+
+Both only take what Matomo signs with `tests/keycloak/matomo.key`. That key is for the tests only:
+never use it anywhere else.
 
 ## Security
 

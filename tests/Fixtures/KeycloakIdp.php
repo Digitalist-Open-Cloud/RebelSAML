@@ -34,12 +34,17 @@ class KeycloakIdp extends Fixture
         // The realm of the tests only takes what is signed with this key.
         $keys = dirname(__DIR__) . '/keycloak/matomo';
         SpCertificate::set(file_get_contents($keys . '.crt'), file_get_contents($keys . '.key'));
-        // Where Keycloak is reached, when not as in the development environment.
-        $metadata = (getenv('REBELSAML_KEYCLOAK_URL') ?: 'http://keycloak:8080') . '/realms/rebelsaml/protocol/saml/descriptor';
+        $metadata = $this->metadataAddress();
         try {
             (new Idp($settings))->apply(Idp::fromUrl($metadata), $metadata);
         } catch (\Exception $e) {
-            echo 'Keycloak was not reached: ' . $e->getMessage() . "\n";
+            echo 'The identity provider was not reached: ' . $e->getMessage() . "\n";
         }
+    }
+
+    protected function metadataAddress(): string
+    {
+        // Where Keycloak is reached, when not as in the development environment.
+        return (getenv('REBELSAML_KEYCLOAK_URL') ?: 'http://keycloak:8080') . '/realms/rebelsaml/protocol/saml/descriptor';
     }
 }
