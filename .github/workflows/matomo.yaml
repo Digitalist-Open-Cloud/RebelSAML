@@ -26,3 +26,22 @@ jobs:
           test-type: 'PluginTests'
           matomo-test-branch: ${{ matrix.target }}
           mysql-service: true
+  UI:
+    runs-on: ubuntu-24.04
+    env:
+      REBELSAML_KEYCLOAK_URL: http://localhost:8080
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: true
+          persist-credentials: false
+      - name: Run UI tests, with a sign-in at Keycloak
+        uses: Digitalist-Open-Cloud/Matomo-github-action-tests@main
+        with:
+          plugin-name: 'RebelSAML'
+          php-version: '8.4'
+          node-version: '24'
+          test-type: 'UI'
+          matomo-test-branch: 'maximum_supported_matomo'
+          mysql-service: true
+          setup-script: 'tests/ci/keycloak.sh'

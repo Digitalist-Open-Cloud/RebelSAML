@@ -1,8 +1,11 @@
-// Signs in at the Keycloak of the development environment. Skips when that Keycloak is not running.
+// Signs in at a Keycloak with the realm of tests/keycloak. REBELSAML_KEYCLOAK_URL tells where it is;
+// without it the Keycloak of the development environment is used, and the tests skip when it is not running.
 describe('RebelSAMLKeycloak', function () {
     this.fixture = 'Piwik\\Plugins\\RebelSAML\\tests\\Fixtures\\KeycloakIdp';
 
     const params = 'idSite=1&period=day&date=2024-03-05';
+    const keycloak = process.env.REBELSAML_KEYCLOAK_URL || 'http://keycloak:8080';
+    let matomoHost;
 
     function texts(selector) {
         return page.evaluate((one) => [...document.querySelectorAll(one)]
@@ -20,7 +23,7 @@ describe('RebelSAMLKeycloak', function () {
         await page.type('#username', 'anna');
         await page.type('#password', 'rebelsaml-test');
         await page.click('#kc-login');
-        await page.waitForFunction(() => window.location.host === 'nginx' && document.readyState === 'complete', { timeout: 30000 });
+        await page.waitForFunction((host) => window.location.host === host && document.readyState === 'complete', { timeout: 30000 }, matomoHost);
     }
 
     before(async function () {
@@ -28,7 +31,12 @@ describe('RebelSAMLKeycloak', function () {
         useMockAuth(true);
         await page.goto(`?module=RebelSAML&action=status&${params}`);
         await page.waitForSelector('#rebelSamlStatus li');
-        if (!(await texts('#rebelSamlStatus li'))[0].startsWith('The identity provider is set up.')) {
+        matomoHost = await page.evaluate(() => window.location.host);
+        const isSetUp = (await texts('#rebelSamlStatus li'))[0].startsWith('The identity provider is set up.');
+        if (!isSetUp && process.env.REBELSAML_KEYCLOAK_URL) {
+            throw new Error(`Keycloak was not reached at ${keycloak}.`);
+        }
+        if (!isSetUp) {
             this.skip();
         }
     });
@@ -40,7 +48,7 @@ describe('RebelSAMLKeycloak', function () {
     it('should have read the identity provider from its metadata address', async function () {
         const checks = await texts('#rebelSamlStatus li');
 
-        expect(checks[0]).to.equal('The identity provider is set up. http://keycloak:8080/realms/rebelsaml');
+        expect(checks[0]).to.equal(`The identity provider is set up. ${keycloak}/realms/rebelsaml`);
         expect(checks[1]).to.contain('read again every day');
     });
 
@@ -72,7 +80,7 @@ describe('RebelSAMLKeycloak', function () {
         await page.waitForSelector('.rebelSamlLogin button');
         // The test left a session at Keycloak, so this sign-in needs no password.
         await page.click('.rebelSamlLogin button');
-        await page.waitForFunction(() => window.location.host === 'nginx' && !!window.piwik && !!window.piwik.userLogin, { timeout: 30000 });
+        await page.waitForFunction((host) => window.location.host === host && !!window.piwik && !!window.piwik.userLogin, { timeout: 30000 }, matomoHost);
         expect(await page.evaluate(() => window.piwik.userLogin)).to.equal('anna@example.org');
 
         await page.goto('?module=Login&action=logout');
@@ -80,7 +88,7 @@ describe('RebelSAMLKeycloak', function () {
         await page.click('.rebelSamlLogin button');
         await page.waitForSelector('#username');
 
-        expect(await page.evaluate(() => window.location.host)).to.equal('keycloak:8080');
+        expect(await page.evaluate(() => window.location.origin)).to.equal(keycloak);
     });
 
     it('should sign in and give the access of the groups', async function () {

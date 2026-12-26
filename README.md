@@ -163,8 +163,9 @@ reach what your group mappings give. Keep it as safe as a super user's password.
 ## Tests against Keycloak
 
 `tests/UI/RebelSAMLKeycloak_spec.js` signs in at a Keycloak with the realm of
-`tests/keycloak/realm.json`, reached as `http://keycloak:8080`. Without that Keycloak the tests
-skip.
+`tests/keycloak/realm.json`. By default it is reached as `http://keycloak:8080`, and the tests skip
+when it is not there. Set `REBELSAML_KEYCLOAK_URL` to use another address; the tests then fail when
+Keycloak is not reached. `tests/ci/keycloak.sh` starts one for a Matomo at `http://localhost`.
 
 ## Security
 

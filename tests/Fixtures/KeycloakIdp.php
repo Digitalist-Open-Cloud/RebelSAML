@@ -14,12 +14,10 @@ use Piwik\Tests\Framework\Fixture;
 
 /**
  * Three websites, one mapped group, and the Keycloak of the development environment as identity provider.
- * Without that Keycloak the identity provider is left out, and the tests skip.
+ * Without a Keycloak the identity provider is left out, and the tests skip.
  */
 class KeycloakIdp extends Fixture
 {
-    public const METADATA = 'http://keycloak:8080/realms/rebelsaml/protocol/saml/descriptor';
-
     public function setUp(): void
     {
         foreach (['Corporate Website', 'Outdoor Shop', 'Company Blog'] as $name) {
@@ -32,8 +30,10 @@ class KeycloakIdp extends Fixture
         $settings->bindToBrowser->setValue(false);
         $settings->save();
         (new Permissions($settings, [['group' => 'Marketing', 'sites' => [1, 3], 'role' => 'view']]))->save();
+        // Where Keycloak is reached, when not as in the development environment.
+        $metadata = (getenv('REBELSAML_KEYCLOAK_URL') ?: 'http://keycloak:8080') . '/realms/rebelsaml/protocol/saml/descriptor';
         try {
-            (new Idp($settings))->apply(Idp::fromUrl(self::METADATA), self::METADATA);
+            (new Idp($settings))->apply(Idp::fromUrl($metadata), $metadata);
         } catch (\Exception $e) {
             echo 'Keycloak was not reached: ' . $e->getMessage() . "\n";
         }

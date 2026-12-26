@@ -1,7 +1,7 @@
 {
     "name": "RebelSAML",
     "description": "Sign in to Matomo with SAML single sign-on.",
-    "version": "6.0.0",
+    "version": "6.0.1",
     "theme": false,
     "require": {
         "matomo": ">=6.0.1,<7.0.0-b1",
@@ -16,10 +16,10 @@
     ],
     "support": {
         "email": "cloud@digitalist.com",
-        "issues": "https://github.com/Digitalist-Open-Cloud/Matomo-Plugin-RebelSAML/issues",
-        "source": "https://github.com/Digitalist-Open-Cloud/Matomo-Plugin-RebelSAML"
+        "issues": "https://github.com/Digitalist-Open-Cloud/RebelSAML/issues",
+        "source": "https://github.com/Digitalist-Open-Cloud/RebelSAML"
     },
-    "homepage": "https://github.com/Digitalist-Open-Cloud/Matomo-Plugin-RebelSAML",
+    "homepage": "https://github.com/Digitalist-Open-Cloud/RebelSAML",
     "license": "GPL v3+",
     "keywords": ["saml", "sso", "login", "single sign-on"]
 }
