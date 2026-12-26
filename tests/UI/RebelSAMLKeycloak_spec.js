@@ -80,7 +80,8 @@ describe('RebelSAMLKeycloak', function () {
         await page.waitForSelector('.rebelSamlLogin button');
         // The test left a session at Keycloak, so this sign-in needs no password.
         await page.click('.rebelSamlLogin button');
-        await page.waitForFunction((host) => window.location.host === host && !!window.piwik && !!window.piwik.userLogin, { timeout: 30000 }, matomoHost);
+        // The login page can already name the user: anonymous.
+        await page.waitForFunction(() => !!window.piwik && !!window.piwik.userLogin && window.piwik.userLogin !== 'anonymous', { timeout: 30000 });
         expect(await page.evaluate(() => window.piwik.userLogin)).to.equal('anna@example.org');
 
         await page.goto('?module=Login&action=logout');
@@ -93,7 +94,7 @@ describe('RebelSAMLKeycloak', function () {
 
     it('should sign in and give the access of the groups', async function () {
         await signInAtKeycloak();
-        await page.waitForFunction(() => !!window.piwik && !!window.piwik.userLogin);
+        await page.waitForFunction(() => !!window.piwik && !!window.piwik.userLogin && window.piwik.userLogin !== 'anonymous');
 
         expect(await page.evaluate(() => window.piwik.userLogin)).to.equal('anna@example.org');
         const sites = await page.evaluate(async () => {
