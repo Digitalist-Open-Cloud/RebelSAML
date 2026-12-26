@@ -173,3 +173,13 @@ skip.
 - With "Bind the sign-in to the browser" on, the answer is taken only in the browser that started
   the sign-in. This needs HTTPS.
 - Why a sign-in was refused is written to Matomo's log, not shown to the person.
+- Matomo trusts what the identity provider says about a person. With accounts matched by email
+  address or username, someone who can choose that value at the identity provider gets the Matomo
+  account with the same value. Match accounts only by a value people cannot set themselves, or turn
+  matching off.
+- An existing super user account is linked only when its email address is the one the identity
+  provider sends, also when accounts are matched by username.
+- Use an HTTPS address for the metadata of the identity provider: its certificate is taken from
+  there.
+- A deactivated account, or one that may not use a password, gets the same answer as a wrong
+  password, and cannot make a token for the API with its password.

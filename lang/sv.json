@@ -184,6 +184,7 @@
         "Reactivate": "Återaktivera",
         "NotSignedIn": "inte än",
         "ExceptionDeactivated": "Det här kontot är inaktiverat.",
-        "WarningScimToken": "SCIM är på. Den som har dess token kan skapa konton, ändra e-postadresser och lägga konton i grupper, och därmed nå det som dina gruppmappningar ger, upp till superanvändare. Förvara den lika säkert som en superanvändares lösenord."
+        "WarningScimToken": "SCIM är på. Den som har dess token kan skapa konton, ändra e-postadresser och lägga konton i grupper, och därmed nå det som dina gruppmappningar ger, upp till superanvändare. Förvara den lika säkert som en superanvändares lösenord.",
+        "WarningMetadataNotHttps": "Identitetsleverantörens metadata läses över HTTP. Den som kan ändra vad den adressen svarar kan lägga in ett eget certifikat och logga in som vem som helst. Använd en HTTPS-adress."
     }
 }

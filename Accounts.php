@@ -229,7 +229,15 @@ class Accounts
         }
 
         $login = $this->findExisting($identity);
+        if (strtolower($login) === 'anonymous' || strtolower($identity['login']) === 'anonymous') {
+            // Access given to the anonymous user is access for everyone.
+            throw new \Exception('The anonymous user cannot sign in.');
+        }
         if ($login !== '') {
+            $user = $this->users->getUser($login);
+            if (!empty($user['superuser_access']) && mb_strtolower($user['email']) !== mb_strtolower($identity['email'])) {
+                throw new \Exception('A super user is linked only when the email address matches.');
+            }
             if (Db::fetchOne("SELECT 1 FROM $table WHERE login = ? AND name_id IS NOT NULL", [$login])) {
                 throw new \Exception(Piwik::translate('RebelSAML_ExceptionLinkedToSomeoneElse'));
             }

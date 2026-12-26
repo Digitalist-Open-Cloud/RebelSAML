@@ -126,12 +126,18 @@ class ScimTest extends SamlTestCase
         $this->assertFalse($this->request('GET', '/Users/anna')[1]['active']);
         $this->assertSame([], $this->users->getAllNonSystemTokensForLogin('anna'));
         $this->assertNotEmpty($this->users->getUser('anna')['ts_sessions_invalidated']);
-        foreach ([fn () => Piwik::postEvent('Login.authenticate', ['anna']), fn () => (new Accounts($this->settings))->find(['nameId' => 'f81d4fae', 'email' => 'anna@example.com', 'login' => 'anna'])] as $signIn) {
+        $parameters = ['userLogin' => 'anna'];
+        $ways = [
+            'Wrong username and/or password.' => fn () => Piwik::postEvent('Login.authenticate', ['anna']),
+            'The current password you entered is not correct.' => fn () => Piwik::postEvent('API.UsersManager.createAppSpecificTokenAuth', [&$parameters]),
+            'This account is deactivated.' => fn () => (new Accounts($this->settings))->find(['nameId' => 'f81d4fae', 'email' => 'anna@example.com', 'login' => 'anna']),
+        ];
+        foreach ($ways as $refusal => $signIn) {
             try {
                 $signIn();
                 $this->fail('The account could sign in.');
             } catch (\Exception $e) {
-                $this->assertSame('This account is deactivated.', $e->getMessage());
+                $this->assertSame($refusal, $e->getMessage());
             }
         }
     }

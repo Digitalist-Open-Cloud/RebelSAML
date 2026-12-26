@@ -19,3 +19,5 @@
 - No password confirmation after a sign-in with SSO.
 - SCIM 2.0: the identity provider makes, changes and deactivates accounts and keeps group membership up to date, with a token that is kept as a hash.
 - Deactivated accounts cannot sign in, lose their sessions and tokens, and can be reactivated on the accounts page.
+- The anonymous user is never signed in or given access through the identity provider.
+- An existing super user account is linked only when its email address matches the one the identity provider sends.

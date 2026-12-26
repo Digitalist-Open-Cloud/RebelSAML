@@ -184,6 +184,7 @@
         "Reactivate": "Reactivate",
         "NotSignedIn": "not yet",
         "ExceptionDeactivated": "This account is deactivated.",
-        "WarningScimToken": "SCIM is on. Whoever has its token can make accounts, change email addresses and put accounts in groups, and so reach what your group mappings give, up to super user. Keep it as safe as a super user's password."
+        "WarningScimToken": "SCIM is on. Whoever has its token can make accounts, change email addresses and put accounts in groups, and so reach what your group mappings give, up to super user. Keep it as safe as a super user's password.",
+        "WarningMetadataNotHttps": "The metadata of the identity provider is read over HTTP. Whoever can change what that address answers can put in a certificate of their own and sign in as anyone. Use an HTTPS address."
     }
 }

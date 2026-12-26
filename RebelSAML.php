@@ -43,6 +43,7 @@ class RebelSAML extends Plugin
             'Template.loginNav' => 'renderLoginButton',
             'Db.getTablesInstalled' => 'getTablesInstalled',
             'Login.authenticate' => 'refusePasswordLogin',
+            'API.UsersManager.createAppSpecificTokenAuth' => 'refuseTokenByPassword',
             'Request.dispatchCoreAndPluginUpdatesScreen' => 'takeScimToken',
             'Controller.Login.confirmResetPassword' => 'refusePasswordReset',
             'Login.userRequiresPasswordConfirmation' => 'userRequiresPasswordConfirmation',
@@ -150,15 +151,39 @@ class RebelSAML extends Plugin
         }
     }
 
-    public function refusePasswordLogin(string $login): void
+    /**
+     * Whether an account is kept from signing in: it is deactivated, or it may not use a password.
+     *
+     * @param string $login the username or the email address, as typed
+     */
+    private function isKeptOut(string $login, bool $withPassword): bool
     {
         $users = new \Piwik\Plugins\UsersManager\Model();
         $user = $users->getUser($login) ?: $users->getUserByEmail($login);
         if ($user && !(new Accounts(new SystemSettings()))->isActive($user['login'])) {
-            throw new \Exception(Piwik::translate('RebelSAML_ExceptionDeactivated'));
+            return true;
         }
-        if (!self::$signingInWithSso && !$this->mayUsePassword($login)) {
-            throw new \Exception(Piwik::translate('RebelSAML_ExceptionPasswordNotAllowed'));
+
+        return $withPassword && !$this->mayUsePassword($login);
+    }
+
+    public function refusePasswordLogin(string $login): void
+    {
+        if ($this->isKeptOut($login, !self::$signingInWithSso)) {
+            // The same answer as for a wrong password, so the form does not tell which accounts exist.
+            throw new \Exception(Piwik::translate('Login_LoginPasswordNotCorrect'));
+        }
+    }
+
+    /**
+     * A token for the API is made with the password alone, without signing in.
+     *
+     * @param array<string, mixed> $parameters
+     */
+    public function refuseTokenByPassword(array &$parameters): void
+    {
+        if ($this->isKeptOut((string) ($parameters['userLogin'] ?? ''), true)) {
+            throw new \Exception(Piwik::translate('UsersManager_CurrentPasswordNotCorrect'));
         }
     }
 

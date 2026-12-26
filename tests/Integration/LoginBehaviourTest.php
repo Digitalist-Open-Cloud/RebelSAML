@@ -64,7 +64,7 @@ class LoginBehaviourTest extends SamlTestCase
                 Piwik::postEvent('Login.authenticate', [$login]);
                 return true;
             } catch (\Exception $e) {
-                $this->assertSame('This account signs in with SSO, not with a password.', $e->getMessage());
+                $this->assertSame('Wrong username and/or password.', $e->getMessage());
                 return false;
             }
         });
@@ -89,6 +89,49 @@ class LoginBehaviourTest extends SamlTestCase
         $this->expectException(\Exception::class);
 
         Piwik::postEvent('Login.authenticate', ['anna@example.com']);
+    }
+
+    public function testATokenForTheApiIsNotMadeWithAPasswordThatMayNotBeUsed()
+    {
+        $parameters = ['userLogin' => 'local', 'passwordConfirmation' => 'a-long-password'];
+        Piwik::postEvent('API.UsersManager.createAppSpecificTokenAuth', [&$parameters]);
+
+        $this->rule(SystemSettings::PASSWORD_NONE, true);
+
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage('The current password you entered is not correct.');
+        Piwik::postEvent('API.UsersManager.createAppSpecificTokenAuth', [&$parameters]);
+    }
+
+    public function testASuperUserIsLinkedOnlyWhenTheEmailAddressMatches()
+    {
+        $this->settings->matchBy->setValue(SystemSettings::MATCH_LOGIN);
+        $accounts = new Accounts($this->settings);
+
+        try {
+            $accounts->resolve(['nameId' => 'id-root', 'login' => 'root', 'email' => 'someone@example.com']);
+            $this->fail('The super user was linked.');
+        } catch (\Exception $e) {
+            $this->assertSame('A super user is linked only when the email address matches.', $e->getMessage());
+        }
+        $this->assertFalse($accounts->isLinked('root'));
+
+        $this->assertSame('local', $accounts->resolve(['nameId' => 'id-local', 'login' => 'local', 'email' => 'someone@example.com']));
+        $this->assertSame('root', $accounts->resolve(['nameId' => 'id-root', 'login' => 'root', 'email' => 'Root@example.com']));
+
+        $this->settings->matchBy->setValue(SystemSettings::MATCH_EMAIL);
+        $accounts->unlink('root');
+        $this->assertSame('root', $accounts->resolve(['nameId' => 'id-root', 'login' => 'other', 'email' => 'root@example.com']));
+    }
+
+    public function testTheAnonymousUserIsNeverSignedIn()
+    {
+        $this->settings->matchBy->setValue(SystemSettings::MATCH_LOGIN);
+
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage('The anonymous user cannot sign in.');
+
+        (new Accounts($this->settings))->resolve(['nameId' => 'someone', 'login' => 'Anonymous', 'email' => 'x@example.com']);
     }
 
     public function testNobodyIsLockedOutBeforeTheIdentityProviderIsSetUp()

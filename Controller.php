@@ -267,6 +267,9 @@ class Controller extends \Piwik\Plugin\Controller
         if ($this->settings->passwordLogin->getValue() === SystemSettings::PASSWORD_NONE && !$this->settings->breakGlass->getValue()) {
             $warnings[] = 'WarningNoBreakGlass';
         }
+        if (str_starts_with(strtolower($this->settings->idpMetadataUrl->getValue()), 'http://')) {
+            $warnings[] = 'WarningMetadataNotHttps';
+        }
         if (array_filter($certificates, $soon)) {
             $warnings[] = 'WarningIdpCertificate';
         }
