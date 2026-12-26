@@ -45,3 +45,9 @@ jobs:
           matomo-test-branch: 'maximum_supported_matomo'
           mysql-service: true
           setup-script: 'tests/ci/keycloak.sh'
+      - name: Upload screenshots of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-test-failures
+          path: matomo/plugins/RebelSAML/tests/UI/processed-ui-screenshots
