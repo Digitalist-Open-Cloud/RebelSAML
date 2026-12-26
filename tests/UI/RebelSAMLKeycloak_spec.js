@@ -84,6 +84,8 @@ describe('RebelSAMLKeycloak', function () {
         await page.waitForFunction(() => !!window.piwik && !!window.piwik.userLogin && window.piwik.userLogin !== 'anonymous', { timeout: 30000 });
         expect(await page.evaluate(() => window.piwik.userLogin)).to.equal('anna@example.org');
 
+        // A request of the dashboard that is answered after the logout starts a session of its own.
+        await page.waitForNetworkIdle();
         await page.goto('?module=Login&action=logout');
         await page.waitForSelector('.rebelSamlLogin button');
         await page.click('.rebelSamlLogin button');
